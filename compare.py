@@ -1,4 +1,4 @@
-import ctypes as c,subprocess as sp,time,struct,statistics as st,sys,os,tempfile
+import ctypes as c,subprocess as sp,time,struct,statistics as st,tempfile
 from pathlib import Path
 x=c.CDLL('libX11.so.6')
 x.XOpenDisplay.restype=c.c_void_p
@@ -23,7 +23,7 @@ for count in [0,1000]:
  for j in range(3):
   for v in ([0,1] if j%2==0 else [1,0]):
    old=windows()
-   p=sp.Popen([sys.argv[v+1],folder])
+   p=sp.Popen(['./nitrofiles',folder],cwd=Path(__file__).resolve().parent) if v else sp.Popen(['./baseline/nitrofiles',folder],cwd=Path(__file__).resolve().parent)
    try:
     proc=Path('/proc')/str(p.pid)
     time.sleep(.35)

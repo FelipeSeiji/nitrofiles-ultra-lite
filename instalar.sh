@@ -7,7 +7,7 @@ mkdir -p "$apps"
 cat > "$apps/nitrofiles.desktop" <<ENTRY
 [Desktop Entry]
 Type=Application
-Name=NitroFiles Ultra Lite
+Name=NitroFiles Micro
 Exec="$HOME/.local/bin/nitrofiles" %f
 Icon=system-file-manager
 Categories=System;FileTools;FileManager;

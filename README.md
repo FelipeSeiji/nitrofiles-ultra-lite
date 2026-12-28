@@ -20,14 +20,6 @@ Use os botões Novo arquivo e Nova pasta, digite o nome e confirme em Criar. Esc
 
 ## Limites
 
-A interface usa caracteres ASCII para entrada. Nomes Unicode podem aparecer incorretamente. A janela foi projetada para 800 × 510. Pastas têm limite de 65.536 itens e 2 MiB para nomes com dois bytes adicionais por item. A reserva é virtual e as páginas físicas são ocupadas conforme o uso. Nomes longos, diretórios maiores ou páginas já usadas em visitas anteriores podem elevar o consumo acima de 100 kB. Caminhos são limitados a 4095 bytes. Atualize com F5 após mudanças externas.
+A interface usa caracteres ASCII para entrada. Nomes Unicode podem aparecer incorretamente. A janela foi projetada para 800 × 510. Pastas têm limite de 65.536 itens e 2 MiB para nomes com dois bytes adicionais por item. Caminhos são limitados a 4095 bytes. Atualize com F5 após mudanças externas.
 
-Abrir, enviar à lixeira, copiar e mover usam respectivamente xdg-open, gio, cp e mv em /usr/bin. Requer GNU coreutils com --update=none-fail. Transferências bloqueiam a interface. A RAM dos processos auxiliares e do servidor X11 é separada. O modo experimental não instala nem altera associações.
-
-## Medição
-
-Execute `./medir.sh /caminho/da/pasta` para medir a memória e o tempo de CPU em repouso. Em um teste com 1.000 arquivos de nomes curtos, esta compilação usou 80 KiB de RSS e 76 KiB de PSS. O valor varia conforme a pasta e o ambiente.
-
-Os [resultados históricos](resultados.txt) comparam a 0.1.3 com a primeira compilação Micro, antes da reorganização do código. Para comparar com a compilação atual, coloque uma cópia confiável do executável 0.1.3 em `baseline/nitrofiles` e rode `python3 compare.py` na raiz. O script usa apenas os dois caminhos fixos do projeto. Requer Python 3, libX11, xwininfo e import do ImageMagick. Deixe as janelas visíveis sem interação.
-
-O script usa pastas temporárias com zero ou mil arquivos de nomes curtos. Cada versão é iniciada três vezes por cenário. O teste lê /proc/PID/smaps_rollup e schedstat. A primeira coluna é o número de arquivos e a segunda é 0 para 0.1.3 ou 1 para Micro. As listas contêm USS, PSS e RSS em KiB, tempo de CPU em ms durante 0,5 s de repouso, tempo de CPU durante 240 setas em 2 s mais 50 ms de espera (só na pasta com arquivos), e USS, PSS e RSS finais. As últimas quatro linhas mostram medianas.
+Abrir, enviar à lixeira, copiar e mover usam respectivamente xdg-open, gio, cp e mv em /usr/bin. Requer GNU coreutils com --update=none-fail. Transferências bloqueiam a interface. O modo experimental não instala nem altera associações.

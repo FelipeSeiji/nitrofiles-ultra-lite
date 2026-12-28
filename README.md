@@ -1,4 +1,20 @@
-# NitroFiles Ultra Lite 0.1.0
+# NitroFiles Ultra Lite
+
+## [NitroFiles Micro 0.1.4-alpha.1](micro/README.md)
+
+Edição experimental em Rust para Linux x86_64 com X11 local ou XWayland. O [executável estático](micro/nitrofiles-micro) usa o protocolo X11 diretamente e não depende de crates externos. A versão original continua na raiz.
+
+Para experimentar a Micro sem substituir a instalação atual, execute na raiz do repositório clonado
+
+```sh
+./micro/nitrofiles-micro "$HOME"
+```
+
+Para recompilar, rode `./micro/build.sh`. O instalador da raiz continua instalando a versão 0.1.0.
+
+Nos [testes locais](micro/resultados.txt), a mediana da memória residente do processo foi de 60 KiB em uma pasta vazia e 84 KiB com 1.000 arquivos de nomes curtos. O consumo varia com o conteúdo da pasta e exclui o servidor gráfico e ferramentas auxiliares. Consulte os [limites da Micro](micro/README.md#limites) antes de usar.
+
+## NitroFiles Ultra Lite 0.1.0
 Gerenciador de arquivos em Rust para Linux x86_64 com X11 ou XWayland. Testado no Debian 13. Use libX11.so.6, xdg-open, gio e GNU coreutils com suporte a --update=none-fail.
 
 Execute `./nitrofiles "$HOME"` ou passe outra pasta. Para compilar e testar use `cargo build --release --locked` e `cargo test --locked`. O executável compilado fica em target/release.
